@@ -3,9 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Site</title>
+  <title>Task &amp; Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <p>Δοκιμή</p>
+  <header class="app-header">
+    <h1>Task &amp; Study Planner</h1>
+    <p id="task-stats">0 εκκρεμείς · 0 ολοκληρωμένες</p>
+  </header>
+
+  <main class="container">
+    <form id="task-form" class="task-form">
+      <input
+        type="text"
+        id="task-title"
+        placeholder="Τίτλος εργασίας ή μαθήματος..."
+        required
+      />
+      <select id="task-priority" aria-label="Προτεραιότητα">
+        <option value="low">Χαμηλή</option>
+        <option value="medium" selected>Μεσαία</option>
+        <option value="high">Υψηλή</option>
+      </select>
+      <input type="date" id="task-due" aria-label="Ημερομηνία παράδοσης" />
+      <button type="submit">Προσθήκη</button>
+    </form>
+
+    <div class="filters" role="group" aria-label="Φίλτρα εργασιών">
+      <button type="button" class="filter-btn active" data-filter="all">Όλα</button>
+      <button type="button" class="filter-btn" data-filter="active">Εκκρεμή</button>
+      <button type="button" class="filter-btn" data-filter="completed">Ολοκληρωμένα</button>
+      <button type="button" id="sort-priority-btn" class="sort-btn">Προτεραιότητα: Κανονική</button>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
